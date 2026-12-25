@@ -1,7 +1,8 @@
 # My AI Portfolio
-
-- **Name:** Kishore (confirm full name)
-- **Course:** [Add course name]
+Name: KISHORE P
+Register Number: 44130713
+Course: - Generative AI
+Training: SIST Phase 3 – AI Training
 
 ## Skills learned
 Prompt refinement, AI-assisted coding, reviewing TypeScript, testing, Git and deployment.
