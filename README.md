@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meeting Action Extractor
 
-## Getting Started
+## Problem statement
 
-First, run the development server:
+Meeting notes often contain commitments that are difficult to review quickly.
+Meeting Action Extractor provides a beginner-friendly dashboard that converts
+simple meeting sentences into structured task, owner, and deadline information.
+
+## Features
+
+- Responsive productivity-dashboard interface
+- Meeting-notes textarea with character count
+- Extract, Load Example, and Clear actions
+- Local rule-based task, owner, and deadline extraction
+- Extracted task cards with owner and deadline badges
+- Dashboard statistics for total tasks, unique owners, and tasks with deadlines
+- Formatted JSON output and Copy JSON action
+- Empty, no-result, and missing-value handling
+- `null` for stated values that cannot be found
+- No API keys or external AI or data services
+
+Extraction uses predefined local text rules in the browser. GitHub Copilot
+assisted development of the project, including implementation, redesign,
+documentation, and verification support.
+
+## Technology stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- ESLint
+
+## Setup commands
+
+Requirements: Node.js and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. If port 3000 is occupied, use the URL printed
+by Next.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Lint and production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Example input
 
-To learn more about Next.js, take a look at the following resources:
+```text
+Anu will prepare the presentation by Friday.
+Ravi will review the report by Monday.
+The team will send the revised agenda.
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Example output
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+[
+  {
+    "task": "prepare the presentation",
+    "owner": "Anu",
+    "deadline": "Friday"
+  },
+  {
+    "task": "review the report",
+    "owner": "Ravi",
+    "deadline": "Monday"
+  },
+  {
+    "task": "send the revised agenda",
+    "owner": "The team",
+    "deadline": null
+  }
+]
+```
 
-## Deploy on Vercel
+## Limitations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Extraction is pattern-based rather than semantic or AI-based.
+- It is strongest with sentences using `will` and with a small set of supported
+  imperative action words.
+- It may miss complex, ambiguous, or unsupported phrasing.
+- It treats text following `by` as the deadline.
+- It does not infer or add owners, tasks, or deadlines that are not stated.
+- Browser interaction tests may require manual execution.
